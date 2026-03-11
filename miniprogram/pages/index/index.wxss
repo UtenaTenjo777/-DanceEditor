@@ -1,0 +1,14 @@
+button {
+  border-radius: 14rpx;
+}
+
+slider {
+  margin-bottom: 18rpx;
+}
+
+.option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0 18rpx;
+}

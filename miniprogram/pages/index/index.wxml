@@ -1,0 +1,32 @@
+<view class="card">
+  <view class="title">课堂舞蹈视频一键重配乐</view>
+  <view class="sub">默认替换原音轨，只保留画面。支持上传音频或上传参考视频提取音乐。</view>
+
+  <view class="row">
+    <button class="btn" type="primary" bindtap="pickDanceVideo">选择舞蹈视频</button>
+    <button class="btn" bindtap="pickMusicAudio">选择音乐音频</button>
+  </view>
+
+  <view class="row">
+    <button class="btn" bindtap="pickReferenceVideo">选择参考视频提取音乐</button>
+    <button class="btn" type="warn" bindtap="resetSource">清空音乐来源</button>
+  </view>
+
+  <view class="sub">音乐音量：{{musicVolume}}</view>
+  <slider min="0" max="200" step="1" value="{{sliderValue}}" bindchange="onVolumeChange" show-value />
+
+  <view class="option-row">
+    <text class="sub">自动模糊其他人</text>
+    <switch checked="{{blurOthers}}" bindchange="onBlurToggle" color="#07c160" />
+  </view>
+
+  <button type="primary" bindtap="submitJob" loading="{{submitting}}" disabled="{{submitting}}">开始处理</button>
+  <button style="margin-top: 16rpx;" bindtap="saveResult" disabled="{{!downloadUrl}}">保存结果到相册</button>
+
+  <view class="status">
+    <view>舞蹈视频：{{danceVideoName || '未选择'}}</view>
+    <view>音乐来源：{{sourceLabel}}</view>
+    <view>任务状态：{{jobStatus || '未提交'}}</view>
+    <view wx:if="{{statusMessage}}">信息：{{statusMessage}}</view>
+  </view>
+</view>
